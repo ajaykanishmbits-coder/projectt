@@ -13,18 +13,18 @@ export class Singleview implements OnInit {
   singleproduct:any;
   constructor(private route:ActivatedRoute,private apiservice: Apiservice) {}
   ngOnInit() {
-    //parameter mapping
-    const productid = this.route.snapshot.paramMap.get('titleid');
+    // parameter mapping; route parameter named 'id' now for clarity
+    const productid = this.route.snapshot.paramMap.get('id') ||
+                      this.route.snapshot.paramMap.get('titleid');
     if (productid) {
       this.apiservice.getsingleproduct(productid).subscribe((data:any) => {
         this.singleproduct = data;
-        //console.log(data);
       });
     }
   }
 
   getStars(rate: number): any[] {
-    return new Array(Math.floor(rate));
+    return new Array(Math.floor(rate || 0));
   }
 
 }

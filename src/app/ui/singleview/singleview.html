@@ -1,16 +1,17 @@
 <div class="card-container">
     <div class="card" *ngIf="singleproduct">
-        <img src="{{singleproduct.image}}" class="card-img-top" alt="{{singleproduct.title}}">
+        <img src="{{singleproduct.api_featured_image || singleproduct.image_link}}" class="card-img-top" alt="{{singleproduct.name}}">
         <div class="card-body">
-            <h5 class="card-title">{{singleproduct.title}}</h5>
+            <h5 class="card-title">{{singleproduct.name}}</h5>
             <p class="card-text"><strong>ID: {{singleproduct.id}}</strong></p>
+            <p class="card-text"><strong>Brand: {{singleproduct.brand}}</strong></p>
             <p class="card-text"><strong>Category: {{singleproduct.category}}</strong></p>
             <p class="card-text">{{singleproduct.description}}</p>
-            <p class="card-text"><strong>Price: ${{singleproduct.price}}</strong></p>
+            <p class="card-text"><strong>Price: {{singleproduct.price_sign || '$'}}{{singleproduct.price}}</strong></p>
             <p class="card-text">
                 Rating:
-                <span *ngFor="let star of getStars(singleproduct.rating.rate)">&#9733;</span>
-                ({{singleproduct.rating.count}} reviews)
+                <span *ngFor="let star of getStars(singleproduct.rating)">&#9733;</span>
+                ({{singleproduct.rating || 'N/A'}})
             </p>
             <button class="btn btn-primary">Add to Cart</button>
         </div>

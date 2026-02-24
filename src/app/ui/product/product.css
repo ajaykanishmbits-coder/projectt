@@ -1,21 +1,70 @@
+/* product component styles */
+body {
+  background-color: #f8f9fa;
+}
+
 .card {
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 0.5rem;
+  border: none;
+  background: #ffffff;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transform: translateY(-8px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
 }
 
 .card-img-top {
   border-bottom: 1px solid #dee2e6;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  object-fit: cover;
+  height: 200px;
 }
 
 .card-title {
-  font-size: 1.1rem;
-  font-weight: bold;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #343a40;
 }
 
 .card-text {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  color: #495057;
 }
+
+.card .btn {
+  border-radius: 2rem;
+}
+
+/* price tag styling */
+.card .price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #dc3545;
+}
+
+/* modal customizations */
+.modal-content {
+  border-radius: 0.5rem;
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #ffc107, #ff5722);
+  color: white;
+}
+
+.modal-body img {
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.modal-body p {
+  margin-bottom: 0.5rem;
+}
+
+.modal-footer .btn {
+  min-width: 120px;
+}
+
